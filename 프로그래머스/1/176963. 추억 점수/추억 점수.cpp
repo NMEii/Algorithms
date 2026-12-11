@@ -1,28 +1,33 @@
 #include <string>
 #include <vector>
+#include <unordered_map>
 
 using namespace std;
 
 vector<int> solution(vector<string> name, vector<int> yearning, vector<vector<string>> photo) {
+    unordered_map<string, int> scoreMap;
+    scoreMap.reserve(name.size());
+    
+    for(int i = 0; i < name.size(); i++)
+    {
+        scoreMap[name[i]] = yearning[i];
+    }
     
     vector<int> answer;
-    int tot = 0;
+    answer.reserve(photo.size());
     
-    for(vector<string>& photo_ : photo)
+    for(const vector<string>& photo_ : photo)
     {
-        for(string& name_ : photo_)
+        int tot = 0;
+        for(const string& name_ : photo_)
         {
-            for(int i = 0; i < name.size(); i++)
+            auto it = scoreMap.find(name_);
+            if(it != scoreMap.end())
             {
-                if(name[i] == name_)
-                {
-                    tot += yearning[i];
-                    break;
-                }
+                tot += it->second;
             }
         }
         answer.push_back(tot);
-        tot = 0;
     }
     
     return answer;
